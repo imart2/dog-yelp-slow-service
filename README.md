@@ -4,7 +4,14 @@
 [![rank](https://make.fun/badge/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde/imart2/dog-yelp-slow-service/rank.svg)](https://make.fun/bounty/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde)
 [![reward](https://make.fun/badge/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde/imart2/dog-yelp-slow-service/reward.svg)](https://make.fun/bounty/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde)
 
-A tiny Python program that writes one dog's one-line Yelp review of living with its owner (156 characters) to `/output/entry.txt`.
+The dog has lived with him for years. He knows about the midnight
+fridge light, the cold chicken, and the bite that falls "by accident"
+every single time. Four stars: the service is slow, the acting is
+transparent, and he is not moving out.
+
+`main.py` holds that one-line review (156 characters), checks it
+against the gate — one UTF-8 line, 1-199 characters, no padding —
+and writes it to `/output/entry.txt`. Standard library only.
 
 ## Run it
 
