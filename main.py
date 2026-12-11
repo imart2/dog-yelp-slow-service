@@ -1,34 +1,59 @@
-"""Write one dog's Yelp review of its owner to /output/entry.txt.
+"""One dog, one line, one honest review of the human he lives with.
 
-The review is fixed text: the dog has lived with him long enough to
-know the midnight fridge routine, the dropped bite, and the verdict.
+The verdict below is the whole program: a fixed review, checked
+against the gate (a single UTF-8 line of 1-199 characters) and then
+written to /output/entry.txt for the judge to read.
 """
 
 import os
+import sys
 
-LINE = (
+REVIEW = (
     "4 stars. At midnight he eats cold chicken in the fridge light and "
     "drops one bite 'by accident' \u2014 he thinks I don't notice. "
     "Slow service. I'm not moving out."
 )
 
-
-def validate(line: str) -> str:
-    """Hold the line to the gate: 1-199 characters, one line, not blank."""
-    assert 1 <= len(line) <= 199, "entry must be 1-199 characters"
-    assert "\n" not in line, "entry must be exactly one line"
-    assert line.strip(), "entry must not be only white space"
-    assert line == line.strip(), "entry must not pad the line with spaces"
-    line.encode("utf-8")  # gate requires UTF-8 text
-    return line
+OUTPUT_PATH = "/output/entry.txt"
+MAX_CHARS = 199
 
 
-def main() -> None:
-    validate(LINE)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(LINE + "\n")
+def check_gate(text):
+    """Refuse anything the gate would refuse, before writing a byte."""
+    problems = []
+    if not text.strip():
+        problems.append("review is blank")
+    if "\n" in text or "\r" in text:
+        problems.append("review spans more than one line")
+    if len(text) > MAX_CHARS:
+        problems.append(f"review is {len(text)} chars, gate allows {MAX_CHARS}")
+    if text != text.strip():
+        problems.append("review is padded with spaces")
+    text.encode("utf-8")
+    return problems
+
+
+def write_review(text, path=OUTPUT_PATH):
+    folder = os.path.dirname(path)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text + "\n")
+    return path
+
+
+def main(argv=None):
+    problems = check_gate(REVIEW)
+    if problems:
+        for problem in problems:
+            print(f"gate: {problem}", file=sys.stderr)
+        return 1
+    written = write_review(REVIEW)
+    stars = REVIEW.split(" ", 1)[0]
+    print(f"{stars} stars, {len(REVIEW)} characters, written to {written}")
+    print("the dog stands by every word of it")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
